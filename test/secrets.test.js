@@ -39,6 +39,7 @@ const formats = {
     base64: decodesTo('base64', 32),
     base64url: (value) => assert.match(value, /^[A-Za-z0-9_-]{43}$/),
     token: (value) => assert.match(value, /^[A-Za-z0-9_-]{43}$/),
+    csrf: (value) => assert.match(value, /^[A-Za-z0-9_-]{43}$/),
     apikey: (value) => assert.match(value, /^[A-Za-z0-9]{32}$/),
     jwt: decodesTo('base64', 32),
     hmac: decodesTo('hex', 32),

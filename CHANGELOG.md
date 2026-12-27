@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2026-12-28
+
+### Added
+
+- `csrf` generates a 32 byte URL-safe CSRF token. `-b` accepts 16 to 1024 bytes, the same range as `token`.
+
 ## 1.1.0 - 2026-12-23
 
 ### Security

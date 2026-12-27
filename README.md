@@ -61,6 +61,7 @@ Run `randomkeygen --help` for every command and option.
 | `base64` | 32 random bytes as base64 |
 | `base64url` | 32 random bytes as unpadded base64url |
 | `token` | 32 byte URL-safe token for sessions, CSRF and bearer auth |
+| `csrf` | 32 byte URL-safe CSRF token |
 | `apikey` | 32 character base62 API key, `--prefix` adds a prefix such as `myapp_` |
 | `jwt` | 32 byte HS256 signing secret as base64, use `-b 64` for HS512 |
 | `hmac` | 32 byte HMAC-SHA256 key as hex |

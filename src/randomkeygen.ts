@@ -52,6 +52,7 @@ const specs:Record<string, Spec> = {
     base64: secret('32 random bytes as base64', [1, 1024]),
     base64url: secret('32 random bytes as unpadded base64url', [1, 1024]),
     token: secret('URL-safe token for sessions, CSRF and bearer auth', [16, 1024]),
+    csrf: secret('URL-safe CSRF token', [16, 1024]),
     apikey: { group: SECRETS, description: '32 character API key, add --prefix for keys like myapp_...', length: [16, 256], prefix: true },
     jwt: secret('HS256 signing secret, use -b 64 for HS512', [32, 1024]),
     hmac: secret('HMAC-SHA256 key as hex', [32, 1024]),

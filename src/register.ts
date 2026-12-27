@@ -32,6 +32,7 @@ commandManager.commands = {
     base64: new RandomBytes(32, 'base64'),
     base64url: new RandomBytes(32, 'base64url'),
     token: new RandomBytes(32, 'base64url'),
+    csrf: new RandomBytes(32, 'base64url'),
     apikey: new RandomString(32, Alphabets.base62),
     jwt: new RandomBytes(32, 'base64'),
     hmac: new RandomBytes(32, 'hex'),

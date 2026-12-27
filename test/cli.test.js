@@ -80,6 +80,7 @@ describe('cli options', () => {
         assert.match(key('base64url', '--bytes=3'), /^[A-Za-z0-9_-]{4}$/)
         assert.equal(Buffer.from(key('jwt', '-b', '64'), 'base64').length, 64)
         assert.match(key('totp', '-b', '40'), /^[A-Z2-7]{64}$/)
+        assert.match(key('csrf', '-b', '16'), /^[A-Za-z0-9_-]{22}$/)
     })
 
     it('supports api key prefixes', () => {
@@ -144,7 +145,7 @@ describe('cli options', () => {
         for (const heading of ['Passwords:', 'Secrets & tokens:', 'Identifiers:', 'Key pairs:', 'Frameworks:']) {
             assert.ok(output.includes(heading), heading)
         }
-        for (const name of ['laravel', 'wordpress', 'totp', 'objectid', 'pin']) {
+        for (const name of ['laravel', 'wordpress', 'totp', 'objectid', 'pin', 'csrf']) {
             assert.match(output, new RegExp(`^  ${name} `, 'm'))
         }
     })
@@ -191,6 +192,7 @@ describe('cli errors', () => {
         [['hex', '-b', '1025'], /Bytes must be between 1 and 1024/],
         [['jwt', '-b', '16'], /Bytes must be between 32 and 1024/],
         [['totp', '-b', '8'], /Bytes must be between 16 and 64/],
+        [['csrf', '-b', '8'], /Bytes must be between 16 and 1024/],
         [['webhook', '-b', '128'], /Bytes must be between 24 and 64/],
         [['pin', '-l', '3'], /Length must be between 4 and 12/],
         [['wifi', '-l', '7'], /Length must be between 8 and 63/],
